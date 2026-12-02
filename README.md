@@ -1,3 +1,3 @@
-![Token Turbo by TGGHZYH. A pixel-art dual-fan GPU races through parallel prompt prefill, KV cache reuse and continuous batching before crossing the finish line.](./assets/token-turbo.gif)
+![Cloudfin Courier. A round flying fish carries a dual-fan GPU over the clouds and delivers three lessons in prefill, KV cache reuse, and continuous batching.](./assets/cloudfish-odyssey.webp)
 
-![A pixel snake eats the active days in my GitHub contribution calendar.](./assets/contribution-snake.gif)
+![The Starpond. The flying fish and three little fry play snake on my GitHub contribution calendar, eating each glowing square.](./assets/cloudfish-calendar.webp)
