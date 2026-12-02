@@ -1,1 +1,1 @@
-![TGGHZYH Token Arcade at night. A GPU mechanic sends a glowing token to a pixel snake beside a Byte Raid arcade cabinet.](./assets/token-night-arcade.gif)
+![Token Turbo by TGGHZYH. A pixel-art dual-fan GPU races through parallel prompt prefill, KV cache reuse and continuous batching before crossing the finish line.](./assets/token-turbo.gif)
