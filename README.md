@@ -1,3 +1,3 @@
-![Blue Whale Café. A blue-haired whale maid carries a dual-fan GPU through lessons on prefill, KV cache reuse, and continuous batching, then holds out her rice bowl.](./assets/blue-whale-courier.webp)
+![A courier carries a GPU through three animated diagrams showing causal attention during prefill, KV cache reuse, and continuous batching.](./assets/inference-cafe.webp)
 
-![The blue-haired whale maid leads three slate-blue whales through my GitHub contribution calendar in a game of Snake.](./assets/blue-whale-calendar.webp)
+![Three blue whales follow a winding path through my GitHub contribution calendar, collecting each highlighted square.](./assets/contribution-swim.webp)
