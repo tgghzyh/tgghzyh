@@ -10,6 +10,10 @@ I work on LLM inference, with a focus on request scheduling, GPU kernels, and co
 - Fixed pipeline-parallel inference in the Transformers backend by passing received hidden states directly to the next stage's first decoder layer. [#67648](https://github.com/vllm-project/vllm/pull/67648)
 - Bounded the number of finished hypotheses retained between online beam-search steps. For one Dolly request with beam width 4, the peak fell from 36 to 4. [#66841](https://github.com/vllm-project/vllm/pull/66841)
 
+### Hugging Face Transformers
+
+- Skipped full-vocabulary allocations in prompt lookup decoding when no logits processors are active. On an A10 with Qwen2.5-1.5B-Instruct, median paired generation latency fell 1.63% with identical output tokens. [#51250](https://github.com/huggingface/transformers/pull/51250)
+
 ### SGLang
 
 - Fixed 32-bit offset overflow in Mamba2 packed prefill so long batches read the correct rows. [#51285](https://github.com/sgl-project/sglang/pull/51285)
