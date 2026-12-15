@@ -6,6 +6,7 @@ I work on LLM inference, with a focus on request scheduling, GPU kernels, and co
 
 ### vLLM
 
+- Fixed pipeline-parallel loading and generation for LongCat-Flash-Lite by keeping n-gram embeddings on the first stage and passing intermediate tensors to later stages. [#66763](https://github.com/vllm-project/vllm/pull/66763)
 - Fixed the scheduler so an external encoder-cache hit can run in the same step as a local image that exhausts the encoder compute budget. [#68866](https://github.com/vllm-project/vllm/pull/68866)
 - Fixed pipeline-parallel inference in the Transformers backend by passing received hidden states directly to the next stage's first decoder layer. [#67648](https://github.com/vllm-project/vllm/pull/67648)
 - Bounded the number of finished hypotheses retained between online beam-search steps. For one Dolly request with beam width 4, the peak fell from 36 to 4. [#66841](https://github.com/vllm-project/vllm/pull/66841)
