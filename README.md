@@ -1,11 +1,14 @@
 # tgghzyh
 
-I work on LLM inference, with a focus on request scheduling, GPU kernels, and collective communication.
+I work on LLM inference, especially speculative decoding, request scheduling, GPU kernels, and collective communication.
+
+I maintain [**Triton Guard**](https://github.com/tgghzyh/triton-guard), a tool for replaying inference traces on a CPU. You can [reproduce a KV cache overwrite across requests](https://github.com/tgghzyh/triton-guard#quick-start) or [check how requests share a draft token budget](https://github.com/tgghzyh/triton-guard/blob/v3.2.0/docs/spec-decode.md).
 
 ## Selected upstream contributions
 
 ### vLLM
 
+- Enabled local argmax for greedy draft models with standard language model heads in the Transformers backend. In a Qwen2.5 trace on two A10s, each GPU’s all-gather input for a 32-row draft step fell from 4,861,952 bytes to 256 bytes. [#73843](https://github.com/vllm-project/vllm/pull/73843)
 - Fixed pipeline-parallel loading and generation for LongCat-Flash-Lite by keeping n-gram embeddings on the first stage and passing intermediate tensors to later stages. [#66763](https://github.com/vllm-project/vllm/pull/66763)
 - Fixed the scheduler so an external encoder-cache hit can run in the same step as a local image that exhausts the encoder compute budget. [#68866](https://github.com/vllm-project/vllm/pull/68866)
 - Fixed pipeline-parallel inference in the Transformers backend by passing received hidden states directly to the next stage's first decoder layer. [#67648](https://github.com/vllm-project/vllm/pull/67648)
@@ -13,12 +16,14 @@ I work on LLM inference, with a focus on request scheduling, GPU kernels, and co
 
 ### NVIDIA NCCL
 
-| Branch | NCCL4Py change | PR | Upstream commit |
-| --- | --- | --- | --- |
-| `dev` | Reduced host overhead for small reductions by reusing buffer metadata and caching dtype lookups. | [#2609](https://github.com/NVIDIA/nccl/pull/2609) | [`f84202b`](https://github.com/NVIDIA/nccl/commit/f84202b0fd8876e6ec06dd570f27044c5bac364b) |
-| `dev` | Skipped PyTorch and CuPy imports for collectives on raw CUDA buffers. | [#2610](https://github.com/NVIDIA/nccl/pull/2610) | [`27a903f`](https://github.com/NVIDIA/nccl/commit/27a903ff2b21a12c615f385408d66cbb86b7ceed) |
-| `staging` | Converted NumPy multipliers to the requested reduction dtype before creating a `PreMulSum` operator. | [#2618](https://github.com/NVIDIA/nccl/pull/2618) | [`d5da29b`](https://github.com/NVIDIA/nccl/commit/d5da29bc134d801a85ed99d62aa2fb6afe474a85) |
-| `staging` | Released host scalar references after `PreMulSum` creation so a NumPy view no longer keeps its backing array alive. | [#2678](https://github.com/NVIDIA/nccl/pull/2678) | [`95c462e`](https://github.com/NVIDIA/nccl/commit/95c462e6e88481ee0f96aae40a5d7862ff72f823) |
+All four NCCL4Py changes are in `dev`. The two `PreMulSum` fixes [landed together](https://github.com/NVIDIA/nccl/commit/48dec9dba30c660d6642ab93d412086dcc341103).
+
+| NCCL4Py change | PR | Original commit |
+| --- | --- | --- |
+| Reduced host overhead for small reductions by reusing buffer metadata and caching dtype lookups. | [#2609](https://github.com/NVIDIA/nccl/pull/2609) | [`f84202b`](https://github.com/NVIDIA/nccl/commit/f84202b0fd8876e6ec06dd570f27044c5bac364b) |
+| Skipped PyTorch and CuPy imports for collectives on raw CUDA buffers. | [#2610](https://github.com/NVIDIA/nccl/pull/2610) | [`27a903f`](https://github.com/NVIDIA/nccl/commit/27a903ff2b21a12c615f385408d66cbb86b7ceed) |
+| Converted NumPy multipliers to the requested reduction dtype before creating a `PreMulSum` operator. | [#2618](https://github.com/NVIDIA/nccl/pull/2618) | [`d5da29b`](https://github.com/NVIDIA/nccl/commit/d5da29bc134d801a85ed99d62aa2fb6afe474a85) |
+| Released host scalar references after `PreMulSum` creation so a NumPy view no longer keeps its backing array alive. | [#2678](https://github.com/NVIDIA/nccl/pull/2678) | [`95c462e`](https://github.com/NVIDIA/nccl/commit/95c462e6e88481ee0f96aae40a5d7862ff72f823) |
 
 ### SGLang
 
